@@ -1,27 +1,37 @@
-# Anshita Nautiyal — Project & Academic Work
+# Anshita Nautiyal | Projects & Academic Work
 
-This repository contains selected academic documentation and project source material from my B.Tech in Computer Science and Engineering.
+Selected project work and academic material from my **B.Tech in Computer Science and Engineering (2023–2027)**.
 
-## Project work
+## Featured projects
 
-### Cyber Escape Room Game
-A browser-based cybersecurity learning game built with HTML, CSS and JavaScript.
-Repository: https://github.com/anshita27789/Cyber-Escape-Room-Game-
+### 1. Cyber Escape Room Game
+An interactive browser-based cybersecurity learning game with mission navigation, sequential challenges and client-side progress tracking.
 
-### RiskNet AI
-A payment-risk intelligence platform combining transaction risk scoring, relationship/network analysis, deterministic decision policies and an evidence-grounded investigator.
-Repository: https://github.com/anshita27789/risknet-ai
+- **Tech:** HTML, CSS, JavaScript
+- **Repository:** [Cyber Escape Room Game](https://github.com/anshita27789/Cyber-Escape-Room-Game-)
 
-### Malware Mitigation in Wireless Sensor Networks
-A research project modelling malware propagation in wireless sensor networks and evaluating vaccination and quarantine strategies.
-- `projects/WSN-Malware-Mitigation/prototype/` — earlier continuous-time optimal-control prototype.
-- `projects/WSN-Malware-Mitigation/simulation/` — later discrete-time stochastic simulation, tests, requirements and run documentation.
-- Research papers and academic documents are stored separately in this repository.
+### 2. RiskNet AI
+A payment-risk intelligence platform that combines transaction risk signals, relationship analysis, deterministic policy decisions and an evidence-grounded investigator.
 
-**Scope note:** The simulation is software-based on a synthetic network; it is not a physical WSN deployment. The finite-grid result is the best candidate among the tested control pairs, not a proof of a global optimum.
+- **Tech:** React, TypeScript, Node.js, Express, MySQL, Python, scikit-learn
+- **Repository:** [RiskNet AI](https://github.com/anshita27789/risknet-ai)
 
-## Academic documents
-Selected academic reports, presentations and supporting materials are stored in this repository.
+### 3. Malware Mitigation in Wireless Sensor Networks
+Research project exploring optimal-control-based vaccination and quarantine strategies for malware mitigation in wireless sensor networks.
+
+- Models malware propagation on a synthetic network.
+- Evaluates vaccination and quarantine control strategies through simulation.
+- Includes an earlier optimal-control prototype and a later stochastic simulation workflow.
+- **Project path:** `projects/WSN-Malware-Mitigation/`
+
+The simulation is software-based and uses a synthetic network; it is not a physical WSN deployment. Reported control settings represent the best candidate among the tested grid points, not a proof of a global optimum.
+
+## Repository contents
+
+- Selected academic documentation and project materials.
+- Source code and simulation resources for the WSN research project.
+- Supporting reports and presentation material.
 
 ## Author
-Anshita Nautiyal
+
+**Anshita Nautiyal**
