@@ -11,7 +11,7 @@ An interactive browser-based cybersecurity learning game with mission navigation
 - **Repository:** [Cyber Escape Room Game](https://github.com/anshita27789/Cyber-Escape-Room-Game-)
 
 ### 2. RiskNet AI
-A payment-risk intelligence platform that combines transaction risk signals, relationship analysis, deterministic policy decisions and an evidence-grounded investigator.
+A payment-risk intelligence platform combining transaction risk signals, relationship analysis, deterministic policy decisions and an evidence-grounded investigator.
 
 - **Tech:** React, TypeScript, Node.js, Express, MySQL, Python, scikit-learn
 - **Repository:** [RiskNet AI](https://github.com/anshita27789/risknet-ai)
@@ -21,16 +21,25 @@ Research project exploring optimal-control-based vaccination and quarantine stra
 
 - Models malware propagation on a synthetic network.
 - Evaluates vaccination and quarantine control strategies through simulation.
-- Includes an earlier optimal-control prototype and a later stochastic simulation workflow.
+- Includes an optimal-control prototype and a stochastic simulation workflow.
 - **Project path:** `projects/WSN-Malware-Mitigation/`
 
-The simulation is software-based and uses a synthetic network; it is not a physical WSN deployment. Reported control settings represent the best candidate among the tested grid points, not a proof of a global optimum.
+The simulation is software-based and uses a synthetic network; it is not a physical WSN deployment. Reported control settings represent the best candidate among tested grid points, not proof of a global optimum.
 
-## Repository contents
+## Independent portfolio projects
 
-- Selected academic documentation and project materials.
-- Source code and simulation resources for the WSN research project.
-- Supporting reports and presentation material.
+Four additional hands-on projects are documented under [Independent Projects](projects/independent/README.md):
+
+- **SOC Sentinel:** SSH authentication log monitoring and suspicious-login alerts (Python, Flask).
+- **PhishGuard:** explainable phishing URL risk analysis (Python, Flask).
+- **SecurePass:** browser-only password strength estimator (HTML, CSS, JavaScript).
+- **OSINT Toolkit:** basic public DNS and RDAP footprint lookup (Python).
+
+Each project includes source code and setup instructions. These are educational tools; use them only with data and systems you are authorised to inspect.
+
+## Academic material
+
+This repository also contains selected academic reports, internship documentation, presentations and supporting WSN research materials.
 
 ## Author
 
