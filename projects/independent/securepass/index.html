@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Local password strength estimator"><title>SecurePass | Password Analyzer</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#e5edf8}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}.wrap{width:min(620px,100%)}h1{color:#67e8f9;margin-bottom:4px}.sub{color:#9fb0c7}.card{background:#142238;border:1px solid #2b405b;border-radius:16px;padding:24px;margin-top:20px}label{display:block;margin-bottom:9px}.field{display:flex;gap:8px}input{flex:1;min-width:0;padding:14px;border:1px solid #48607d;border-radius:9px;background:#091321;color:white;font-size:16px}button{padding:12px 14px;border:0;border-radius:9px;background:#0e7490;color:white;font-weight:700;cursor:pointer}.meter{height:10px;background:#29394e;border-radius:20px;overflow:hidden;margin:18px 0 8px}.fill{height:100%;width:0;background:#22c55e;transition:width .2s}.score{font-size:25px;font-weight:700}.tips{color:#cbd5e1;line-height:1.7}.privacy{font-size:13px;color:#9fb0c7;margin-top:18px}
+</style></head><body><main class="wrap"><h1>🔐 SecurePass</h1><div class="sub">Password strength analyzer — private by design</div><section class="card"><label for="password">Try a password (use a demo password, not your real one)</label><div class="field"><input id="password" type="password" autocomplete="off" placeholder="Type a sample password"><button id="toggle" type="button">Show</button></div><div class="meter"><div class="fill" id="fill"></div></div><div class="score" id="score" aria-live="polite">Enter a sample password</div><ul class="tips" id="tips"><li>Use 14 or more characters.</li><li>Avoid names, dates and common phrases.</li><li>Prefer a unique passphrase for every account.</li></ul><p class="privacy">Your input is analysed locally in this browser. It is never uploaded or saved.</p></section></main>
+<script>
+const input=document.querySelector('#password'),fill=document.querySelector('#fill'),score=document.querySelector('#score'),tips=document.querySelector('#tips');
+const common=new Set(['password','password123','12345678','qwerty123','letmein','admin','welcome','iloveyou']);
+function analyse(p){
+ if(!p)return {n:0,label:'Enter a sample password',advice:['Use 14 or more characters.','Avoid names, dates and common phrases.','Prefer a unique passphrase for every account.']};
+ let points=0,advice=[];
+ if(p.length>=14)points+=2;else if(p.length>=10)points+=1;else advice.push('Make it longer — aim for at least 14 characters.');
+ const groups=[/[a-z]/.test(p),/[A-Z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9]/.test(p)].filter(Boolean).length;
+ points+=Math.max(0,groups-1);
+ if(groups<3)advice.push('Mix upper/lowercase letters, numbers and symbols where practical.');
+ if(common.has(p.toLowerCase())){points=0;advice.push('This is a commonly used password. Avoid it completely.');}
+ if(/(.)\1{2,}/.test(p)){points=Math.max(0,points-1);advice.push('Avoid repeating the same character several times.');}
+ if(/(1234|abcd|qwerty|password)/i.test(p)){points=Math.max(0,points-1);advice.push('Avoid predictable sequences and keyboard patterns.');}
+ if(!advice.length)advice.push('Good signs. Keep it unique and store it in a reputable password manager.');
+ const level=points<=1?'Weak':points<=3?'Fair':points<=4?'Good':'Strong';
+ return {n:Math.min(100,points*20),label:level+' · estimated strength',advice};
+}
+function render(){const r=analyse(input.value);fill.style.width=r.n+'%';fill.style.background=r.n<40?'#ef4444':r.n<70?'#f59e0b':'#22c55e';score.textContent=r.label;tips.replaceChildren(...r.advice.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));}
+input.addEventListener('input',render);document.querySelector('#toggle').addEventListener('click',e=>{input.type=input.type==='password'?'text':'password';e.currentTarget.textContent=input.type==='password'?'Show':'Hide';});
+</script></body></html>
